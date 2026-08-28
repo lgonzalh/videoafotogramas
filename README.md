@@ -1,5 +1,7 @@
 # Video a fotogramas
 
+<img width="947" height="773" alt="v2f" src="https://github.com/user-attachments/assets/f1a27c62-fe1f-4cd1-81b7-6c2c29f013d6" />
+
 Aplicación de escritorio para Windows (WPF / .NET 10) que extrae fotogramas
 de archivos de vídeo usando ffmpeg y ffprobe.
 
