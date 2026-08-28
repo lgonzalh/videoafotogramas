@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "mJJJAUJ54rQ=",
+  "success": true,
+  "projectFilePath": "C:\\GitHub\\videoafotogramas\\VideoToFrames.Desktop.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\lgonz\\.nuget\\packages\\communitytoolkit.mvvm\\8.2.1\\communitytoolkit.mvvm.8.2.1.nupkg.sha512"
+  ],
+  "logs": []
+}

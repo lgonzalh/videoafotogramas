@@ -1,0 +1,121 @@
+<UserControl x:Class="VideoAFotogramas.Views.AboutView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             xmlns:vm="clr-namespace:VideoAFotogramas.ViewModels"
+             d:DataContext="{d:DesignInstance vm:AboutViewModel}">
+
+    <UserControl.Resources>
+        <Style x:Key="IconButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="6" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#1E40AF80" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel MaxWidth="640" Margin="0,8,0,8">
+
+            <!-- Header: app icon + title + version badge (left), profile image (right) -->
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" VerticalAlignment="Top">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Image Source="pack://application:,,,/Assets/favicon.ico" Width="24" Height="24" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <TextBlock Text="Acerca de Video a JPG" Style="{StaticResource Headline}"
+                                   Foreground="{StaticResource ForegroundBrush}" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding AppVersion, StringFormat='v{0} · Build alfa'}"
+                               FontSize="12" Foreground="{StaticResource MutedForegroundBrush}"
+                               Margin="0,2,0,0" />
+                </StackPanel>
+
+                <!-- Circular profile image -->
+                <Border Grid.Column="1" Width="92" Height="92" CornerRadius="46"
+                        VerticalAlignment="Top" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                    <Image Source="/Assets/luis.jpg" Stretch="UniformToFill" Width="92" Height="92">
+                        <Image.Clip>
+                            <EllipseGeometry Center="46,46" RadiusX="46" RadiusY="46" />
+                        </Image.Clip>
+                    </Image>
+                </Border>
+            </Grid>
+
+            <!-- Description -->
+            <TextBlock Text="{Binding Description}" TextWrapping="Wrap" FontSize="14"
+                       Foreground="{StaticResource ForegroundBrush}" Margin="0,0,0,10" />
+
+            <!-- Focus -->
+            <TextBlock Text="{Binding Focus}" TextWrapping="Wrap" FontSize="14"
+                       Foreground="{StaticResource ForegroundBrush}" Margin="0,0,0,4" />
+
+            <!-- What I do -->
+            <TextBlock Text="Lo que hago" Style="{StaticResource Headline}" FontSize="16"
+                       Foreground="{StaticResource ForegroundBrush}" Margin="0,20,0,6" />
+            <TextBlock Text="{Binding Platforms}" TextWrapping="Wrap" FontSize="14"
+                       Foreground="{StaticResource ForegroundBrush}" />
+
+            <!-- Tech stack -->
+            <TextBlock Text="Pila tecnológica" Style="{StaticResource Headline}" FontSize="16"
+                       Foreground="{StaticResource ForegroundBrush}" Margin="0,18,0,6" />
+            <TextBlock Text="{Binding TechStack}" TextWrapping="Wrap" FontSize="14"
+                       Foreground="{StaticResource ForegroundBrush}" />
+
+            <!-- Social icons -->
+            <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                <Button Style="{StaticResource IconButton}"
+                        Command="{Binding OpenUrlCommand}"
+                        CommandParameter="{Binding WhatsApp}">
+                    <Image Source="/Assets/whatsapp.png" Width="24" Height="24" />
+                </Button>
+                <Button Style="{StaticResource IconButton}"
+                        Command="{Binding OpenUrlCommand}"
+                        CommandParameter="{Binding MailToEmail}" Margin="4,0,0,0">
+                    <Image Source="/Assets/outlook.png" Width="24" Height="24" />
+                </Button>
+                <Button Style="{StaticResource IconButton}"
+                        Command="{Binding OpenUrlCommand}"
+                        CommandParameter="{Binding GitHub}" Margin="4,0,0,0">
+                    <Image Source="/Assets/github.png" Width="24" Height="24" />
+                </Button>
+                <Button Style="{StaticResource IconButton}"
+                        Command="{Binding OpenUrlCommand}"
+                        CommandParameter="{Binding LinkedIn}" Margin="4,0,0,0">
+                    <Image Source="/Assets/linkedin.png" Width="24" Height="24" />
+                </Button>
+            </StackPanel>
+
+            <!-- Copyright -->
+            <TextBlock Text="{Binding Copyright}" FontSize="12"
+                       Foreground="{StaticResource MutedForegroundBrush}" Margin="0,18,0,0" />
+
+            <!-- Back button -->
+            <Button Content="Volver" Style="{StaticResource PrimaryButton}"
+                    HorizontalAlignment="Left" Margin="0,18,0,0"
+                    Command="{Binding CloseCommand}" />
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
+

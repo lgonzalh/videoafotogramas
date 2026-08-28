@@ -1,0 +1,34 @@
+<Window x:Class="VideoAFotogramas.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:VideoAFotogramas.ViewModels"
+        xmlns:views="clr-namespace:VideoAFotogramas.Views"
+        xmlns:controls="clr-namespace:VideoAFotogramas.Controls"
+        Title="Video a JPG"
+        Height="780" Width="960"
+        MinWidth="680" MinHeight="620"
+        WindowStartupLocation="CenterScreen" Icon="pack://application:,,,/Assets/favicon.ico">
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:UploadStepViewModel}">
+            <views:UploadStepView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ProcessingStepViewModel}">
+            <views:ProcessingStepView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SelectionStepViewModel}">
+            <views:SelectionStepView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AboutViewModel}">
+            <views:AboutView />
+        </DataTemplate>
+    </Window.Resources>
+
+    <DockPanel LastChildFill="True">
+        <controls:AppHeaderControl DockPanel.Dock="Top" />
+        <Border Background="{StaticResource BackgroundBrush}" Padding="24">
+            <Border Style="{StaticResource Card}">
+                <ContentControl Content="{Binding CurrentViewModel}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+            </Border>
+        </Border>
+    </DockPanel>
+</Window>

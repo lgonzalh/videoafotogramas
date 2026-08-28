@@ -1,0 +1,126 @@
+﻿<UserControl x:Class="VideoAFotogramas.Views.SelectionStepView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             xmlns:vm="clr-namespace:VideoAFotogramas.ViewModels"
+             d:DataContext="{d:DesignInstance vm:SelectionStepViewModel}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Encabezado -->
+        <StackPanel Grid.Row="0" TextBlock.TextAlignment="Center" Margin="0,0,0,12">
+            <TextBlock Text="Selecciona los Fotogramas a Exportar" FontFamily="{StaticResource HeadlineFont}"
+                       FontSize="20" FontWeight="Bold" Foreground="{StaticResource ForegroundBrush}" />
+            <TextBlock FontSize="13" Foreground="{StaticResource MutedForegroundBrush}" Margin="0,4,0,0">
+                <Run Text="Se encontraron" />
+                <Run Text="{Binding TotalCount, Mode=OneWay}" FontWeight="Bold" />
+                <Run Text="fotogramas. Elige los que quieres incluir en tu archivo ZIP." />
+                <Run Text=" Formato:" />
+                <Run Text="{Binding FormatLabel, Mode=OneWay}" FontWeight="Bold" />
+            </TextBlock>
+        </StackPanel>
+
+        <!-- Grilla -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="12">
+            <ItemsControl ItemsSource="{Binding Frames}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Style="{StaticResource TileButton}" Margin="6" Width="150">
+                            <Button.Command>
+                                <Binding Path="DataContext.ToggleFrameCommand"
+                                         RelativeSource="{RelativeSource AncestorType=ItemsControl}" />
+                            </Button.Command>
+                            <Button.CommandParameter>
+                                <Binding />
+                            </Button.CommandParameter>
+                            <Grid>
+                                <Image Source="{Binding ImageData, Converter={StaticResource BytesToImageConverter}}"
+                                       Width="150" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                <Border CornerRadius="6">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="BorderBrush" Value="Transparent" />
+                                            <Setter Property="BorderThickness" Value="3" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Selected}" Value="True">
+                                                    <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                </Border>
+                                <CheckBox IsChecked="{Binding Selected, Mode=OneWay}"
+                                          IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Top"
+                                          Margin="8" Foreground="White" />
+                            </Grid>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Acciones -->
+        <StackPanel Grid.Row="2" Margin="0,12,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="{Binding SelectAllLabel}" Style="{StaticResource OutlineButton}"
+                            Command="{Binding ToggleSelectAllCommand}" />
+                    <TextBlock FontSize="13" Foreground="{StaticResource MutedForegroundBrush}"
+                               VerticalAlignment="Center" Margin="12,0,0,0">
+                        <Run Text="{Binding SelectedCount, Mode=OneWay}" />
+                        <Run Text="de" />
+                        <Run Text="{Binding TotalCount, Mode=OneWay}" />
+                        <Run Text="seleccionados" />
+                    </TextBlock>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <Button Command="{Binding DownloadSelectedCommand}" Style="{StaticResource PrimaryButton}"
+                            IsEnabled="{Binding IsZipping, Converter={StaticResource InverseBool}}" Margin="4,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE896;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding SelectedCount, StringFormat=' Descargar Selección ({0})'}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding DownloadAllCommand}" Style="{StaticResource SecondaryButton}"
+                            IsEnabled="{Binding IsZipping, Converter={StaticResource InverseBool}}" Margin="4,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE896;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding TotalCount, StringFormat=' Descargar Todos ({0})'}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock FontSize="12" Foreground="{StaticResource MutedForegroundBrush}"
+                       HorizontalAlignment="Right" Margin="0,8,0,0"
+                       Text="{Binding DownloadTooltip}" TextWrapping="Wrap" />
+
+            <Button Command="{Binding ResetCommand}" Style="{StaticResource OutlineButton}"
+                    HorizontalAlignment="Center" Margin="0,12,0,0">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE72C;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center" />
+                    <TextBlock Text=" Convertir Otro Video" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+        </StackPanel>
+    </Grid>
+</UserControl>

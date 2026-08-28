@@ -1,0 +1,114 @@
+﻿<UserControl x:Class="VideoAFotogramas.Views.UploadStepView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             xmlns:vm="clr-namespace:VideoAFotogramas.ViewModels"
+             d:DataContext="{d:DesignInstance vm:UploadStepViewModel}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Zona de carga o info del archivo -->
+        <Grid Grid.Row="0" VerticalAlignment="Center">
+            <Border x:Name="DropArea"
+                    Visibility="{Binding HasFile, Converter={StaticResource InverseBoolToVis}}"
+                    Background="{StaticResource CardBrush}"
+                    Opacity="0.8"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="2" CornerRadius="12"
+                    Padding="48" Cursor="Hand"
+                    MouseLeftButtonDown="DropArea_MouseLeftButtonDown"
+                    DragOver="DropArea_DragOver" Drop="DropArea_Drop">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" TextBlock.TextAlignment="Center">
+                    <TextBlock Text="Arrastra y suelta tu archivo MP4" FontWeight="Bold" FontSize="16" Foreground="{StaticResource ForegroundBrush}" />
+                    <TextBlock Text="o haz clic para seleccionar un archivo" FontSize="13" Foreground="{StaticResource MutedForegroundBrush}" Margin="0,4,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border x:Name="FileCard"
+                    Visibility="{Binding HasFile, Converter={StaticResource BoolToVis}}"
+                    Background="{StaticResource SecondaryBrush}" BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1" CornerRadius="12" Padding="16">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" MinWidth="0">
+                        <TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" FontSize="28"
+                                   Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                        <TextBlock Text="{Binding VideoFileName}" FontSize="15" FontWeight="SemiBold"
+                                   Foreground="{StaticResource ForegroundBrush}" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                    <Button Grid.Row="0" Grid.Column="1" Style="{StaticResource TileButton}" Width="32" Height="32"
+                            Command="{Binding ResetFileCommand}" ToolTip="Quitar archivo">
+                        <TextBlock Text="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{StaticResource MutedForegroundBrush}" />
+                    </Button>
+                    <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,8,0,0">
+                        <TextBlock Text="{Binding VideoFileSizeText, StringFormat='Tamaño: {0}'}" FontSize="11" Foreground="{StaticResource MutedForegroundBrush}" Margin="0,0,8,0" />
+                        <TextBlock Text="{Binding VideoDurationText, StringFormat='Duración: {0} s'}" FontSize="11" Foreground="{StaticResource MutedForegroundBrush}" Margin="0,0,8,0" />
+                        <TextBlock Text="{Binding TotalFrames, StringFormat='Fotogramas totales: {0}'}" FontSize="11" Foreground="{StaticResource MutedForegroundBrush}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Controles -->
+        <StackPanel Grid.Row="1" Margin="0,16,0,0">
+            <Border Visibility="{Binding HasFile, Converter={StaticResource BoolToVis}}"
+                    Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                    CornerRadius="10" Padding="20" Margin="0,8,0,0">
+                <StackPanel>
+                    <Grid Margin="0,0,0,12">
+                        <TextBlock Text="Intervalo de extracción:" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource MutedForegroundBrush}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding Interval, StringFormat='{}{0}s'}" FontSize="18" FontWeight="Bold"
+                                   Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Right" />
+                    </Grid>
+                    <Slider Minimum="1" Maximum="60" TickFrequency="1" IsSnapToTickEnabled="True"
+                            Value="{Binding Interval, Mode=TwoWay}" />
+                    <TextBlock Text="{Binding Interval, StringFormat='Se extraerá 1 fotograma cada {0} segundos.'}"
+                               FontSize="11" Foreground="{StaticResource MutedForegroundBrush}" HorizontalAlignment="Center" Margin="0,8,0,0" />
+                    <TextBlock Text="{Binding EstimatedFrames, StringFormat='Fotogramas estimados: {0}'}"
+                               FontSize="11" Foreground="{StaticResource MutedForegroundBrush}" HorizontalAlignment="Center" Margin="0,2,0,0" />
+
+                    <Grid Margin="16,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Formato de exportación:" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource MutedForegroundBrush}" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                            <RadioButton GroupName="fmt" Content="JPEG" IsChecked="{Binding IsJpeg}" Margin="0,0,12,0" VerticalAlignment="Center" />
+                            <RadioButton GroupName="fmt" Content="PNG" IsChecked="{Binding IsPng}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock FontSize="11" Foreground="{StaticResource MutedForegroundBrush}" HorizontalAlignment="Center" Margin="0,6,0,0">
+                        <Run Text="JPEG: mayor calidad y peso reducido. PNG: sin pérdida (lossless)," />
+                        <LineBreak />
+                        <Run Text="ideal para retoque. Se conserva la resolución original del video." />
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource AlertBox}" Visibility="{Binding ErrorMessage, Converter={StaticResource NullToVis}}" Margin="0,12,0,0">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE7BA;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{StaticResource DestructiveBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBlock Text="{Binding ErrorMessage}" Foreground="{StaticResource DestructiveBrush}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Button Content="Iniciar Conversión" Style="{StaticResource PrimaryButton}"
+                    FontSize="15" Margin="0,16,0,0" IsEnabled="{Binding HasFile}"
+                    Command="{Binding StartConversionCommand}" />
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,15 @@
+C:\GitHub\videoafotogramas\bin\Release\net10.0-windows\win-x64\app.publish\VideoAFotogramas.exe
+C:\GitHub\videoafotogramas\bin\Release\net10.0-windows\win-x64\app.publish\ffmpeg\ffmpeg.exe
+C:\GitHub\videoafotogramas\bin\Release\net10.0-windows\win-x64\app.publish\ffmpeg\ffprobe.exe
+C:\GitHub\videoafotogramas\bin\Release\net10.0-windows\win-x64\app.publish\Assets\favicon.ico
+C:\GitHub\videoafotogramas\bin\Release\net10.0-windows\win-x64\app.publish\Assets\github.png
+C:\GitHub\videoafotogramas\bin\Release\net10.0-windows\win-x64\app.publish\Assets\lantonium_logo_black.png
+C:\GitHub\videoafotogramas\bin\Release\net10.0-windows\win-x64\app.publish\Assets\linkedin.png
+C:\GitHub\videoafotogramas\bin\Release\net10.0-windows\win-x64\app.publish\Assets\luis.jpg
+C:\GitHub\videoafotogramas\bin\Release\net10.0-windows\win-x64\app.publish\Assets\outlook.png
+C:\GitHub\videoafotogramas\bin\Release\net10.0-windows\win-x64\app.publish\Assets\whatsapp.png
+C:\GitHub\videoafotogramas\bin\Release\net10.0-windows\win-x64\app.publish\VideoAFotogramas.dll
+C:\GitHub\videoafotogramas\bin\Release\net10.0-windows\win-x64\app.publish\VideoAFotogramas.deps.json
+C:\GitHub\videoafotogramas\bin\Release\net10.0-windows\win-x64\app.publish\VideoAFotogramas.runtimeconfig.json
+C:\GitHub\videoafotogramas\bin\Release\net10.0-windows\win-x64\app.publish\VideoAFotogramas.pdb
+C:\GitHub\videoafotogramas\bin\Release\net10.0-windows\win-x64\app.publish\CommunityToolkit.Mvvm.dll
