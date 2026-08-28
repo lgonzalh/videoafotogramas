@@ -53,7 +53,7 @@ namespace VideoAFotogramas.Controls {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/VideoAFotogramas;component/controls/appheadercontrol.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/VideoAFotogramas;V1.0.0.0;component/controls/appheadercontrol.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\Controls\AppHeaderControl.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

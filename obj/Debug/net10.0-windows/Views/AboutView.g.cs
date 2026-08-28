@@ -53,7 +53,7 @@ namespace VideoAFotogramas.Views {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/VideoAFotogramas;component/views/aboutview.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/VideoAFotogramas;V1.0.0.0;component/views/aboutview.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\Views\AboutView.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

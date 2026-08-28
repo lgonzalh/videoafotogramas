@@ -16,6 +16,7 @@
 [assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("assets/linkedin.png")]
 [assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("assets/luis.jpg")]
 [assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("assets/outlook.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("assets/v2f.png")]
 [assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("assets/whatsapp.png")]
 
 
