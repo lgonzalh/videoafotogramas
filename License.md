@@ -14,6 +14,6 @@ For licensing inquiries:
 
 contact: lgonzalh@outlook.com
 
-Project: Cóndor
+Project: Video a fotogramas
 
 All rights reserved.
