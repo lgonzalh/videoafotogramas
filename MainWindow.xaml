@@ -5,8 +5,8 @@
         xmlns:views="clr-namespace:VideoAFotogramas.Views"
         xmlns:controls="clr-namespace:VideoAFotogramas.Controls"
         Title="Video a JPG"
-        Height="780" Width="960"
-        MinWidth="680" MinHeight="620"
+        Height="780" Width="1180"
+        MinWidth="1000" MinHeight="620"
         WindowStartupLocation="CenterScreen" Icon="pack://application:,,,/Assets/favicon.ico">
     <Window.Resources>
         <DataTemplate DataType="{x:Type vm:UploadStepViewModel}">
