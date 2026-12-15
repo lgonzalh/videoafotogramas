@@ -6,10 +6,14 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
-    <AssemblyName>VideoAFotogramas</AssemblyName>
+    <AssemblyName>videoafotogramas</AssemblyName>
     <RootNamespace>VideoAFotogramas</RootNamespace>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <LangVersion>latest</LangVersion>
+    <!-- Icono del ejecutable (Explorer / barra de tareas / accesos directos) -->
+    <ApplicationIcon>Assets\favicon.ico</ApplicationIcon>
+    <!-- La compilación deja de escribir en bin\ : bin\ queda reservado al ejecutable publicado. -->
+    <BaseOutputPath>artifacts\bin\</BaseOutputPath>
   </PropertyGroup>
 
   <ItemGroup>
@@ -21,18 +25,14 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="ffmpeg\ffmpeg.exe" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="ffmpeg\ffprobe.exe" CopyToOutputDirectory="PreserveNewest" />
+    <!-- ffmpeg/ffprobe incrustados: permiten distribuir un único .exe (se extraen a una caché local al usarlos). -->
+    <EmbeddedResource Include="ffmpeg\ffmpeg.exe" LogicalName="ffmpeg.exe" />
+    <EmbeddedResource Include="ffmpeg\ffprobe.exe" LogicalName="ffprobe.exe" />
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Assets\favicon.ico" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Include="Assets\**\*">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
+    <!-- Recursos visuales incrustados: se resuelven con pack://application:,,,/Assets/... -->
+    <Resource Include="Assets\**\*" />
   </ItemGroup>
 
 </Project>

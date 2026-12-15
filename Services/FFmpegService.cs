@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Reflection;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
@@ -44,7 +45,44 @@ namespace VideoAFotogramas.Services
             foreach (var c in candidates)
                 if (File.Exists(c))
                     return c;
+
+            // Distribución en un único .exe: si no hay binarios sueltos junto al
+            // ejecutable se extraen los embebidos a una caché local la primera vez.
+            var embedded = TryExtractEmbedded(name);
+            if (embedded != null)
+                return embedded;
+
             return name; // Depender de la variable PATH
+        }
+
+        private static string? TryExtractEmbedded(string name)
+        {
+            try
+            {
+                using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(name);
+                if (stream == null)
+                    return null;
+
+                var cacheDir = Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                    "VideoAFotogramas", "bin");
+                Directory.CreateDirectory(cacheDir);
+
+                var target = Path.Combine(cacheDir, name);
+                if (!File.Exists(target) || new FileInfo(target).Length != stream.Length)
+                {
+                    var tmp = target + ".tmp";
+                    using (var file = File.Create(tmp))
+                        stream.CopyTo(file);
+                    File.Move(tmp, target, overwrite: true);
+                }
+
+                return target;
+            }
+            catch
+            {
+                return null;
+            }
         }
 
         public async Task<VideoInfo> GetVideoInfoAsync(string videoPath, CancellationToken ct = default)

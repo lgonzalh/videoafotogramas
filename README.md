@@ -18,7 +18,7 @@ de archivos de vídeo usando ffmpeg y ffprobe.
 
 - Windows 10 / 11.
 - .NET 10 SDK / Runtime.
-- ffmpeg.exe y ffprobe.exe incluidos en `ffmpeg/` (con fallback a `PATH`).
+- ffmpeg.exe y ffprobe.exe incluidos en `ffmpeg/` (quedan incrustados en el ejecutable; también se admiten sueltos o en `PATH`).
 
 ## Compilar y ejecutar
 
@@ -31,7 +31,7 @@ Publicar versión de escritorio (win-x64, archivo único):
 
 ```bash
 dotnet publish /p:PublishProfile=Properties/PublishProfiles/FolderProfile.pubxml
-# Salida: bin/Release/net10.0-windows/publish/win-x64/
+# Salida: bin/videoafotogramas.exe (archivo único)
 ```
 
 ## Estructura del proyecto
