@@ -135,6 +135,20 @@
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="Cursor" Value="Hand" />
+        <!-- Sin plantilla propia WPF dibuja el "chrome" nativo del botón: un borde
+             oscuro y un resalte blanco/curvo al pasar el mouse que asoman en las
+             esquinas redondeadas de la tarjeta. Con esta plantilla solo se dibuja
+             el contenido, sin bordes ni resaltes ajenos al diseño. -->
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <Style x:Key="AlertBox" TargetType="Border">
