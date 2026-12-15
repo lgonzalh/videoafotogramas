@@ -1,0 +1,17 @@
+# Herramientas y cachés locales.
+/graft/
+.claude/
+.mcp.json
+.ignore
+AGENTS.md
+opencode.json
+
+# Salidas de compilación, publicación e IDE.
+/artifacts/
+/bin/
+/obj/
+**/bin/
+**/obj/
+/.vs/
+*.user
+/TestResults/

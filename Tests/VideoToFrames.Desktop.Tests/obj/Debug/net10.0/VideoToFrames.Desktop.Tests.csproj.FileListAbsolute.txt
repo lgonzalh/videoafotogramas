@@ -1,5 +1,0 @@
-C:\GitHub\videoafotogramas\Tests\VideoToFrames.Desktop.Tests\obj\Debug\net10.0\VideoToFrames.Desktop.Tests.csproj.AssemblyReference.cache
-C:\GitHub\videoafotogramas\Tests\VideoToFrames.Desktop.Tests\obj\Debug\net10.0\VideoToFrames.Desktop.Tests.GeneratedMSBuildEditorConfig.editorconfig
-C:\GitHub\videoafotogramas\Tests\VideoToFrames.Desktop.Tests\obj\Debug\net10.0\VideoToFrames.Desktop.Tests.AssemblyInfoInputs.cache
-C:\GitHub\videoafotogramas\Tests\VideoToFrames.Desktop.Tests\obj\Debug\net10.0\VideoToFrames.Desktop.Tests.AssemblyInfo.cs
-C:\GitHub\videoafotogramas\Tests\VideoToFrames.Desktop.Tests\obj\Debug\net10.0\VideoToFrames.Desktop.Tests.csproj.CoreCompileInputs.cache
