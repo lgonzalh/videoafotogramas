@@ -46,21 +46,25 @@
                                 <Binding />
                             </Button.CommandParameter>
                             <Grid>
-                                <Image Source="{Binding ImageData, Converter={StaticResource BytesToImageConverter}}"
-                                       Width="150" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
-                                <Border CornerRadius="6">
-                                    <Border.Style>
-                                        <Style TargetType="Border">
-                                            <Setter Property="BorderBrush" Value="Transparent" />
-                                            <Setter Property="BorderThickness" Value="3" />
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding Selected}" Value="True">
-                                                    <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Border.Style>
-                                </Border>
+                                <!-- El fotograma se recorta con el mismo radio del borde:
+                                     sin esto la imagen (cuadrada) asoma en las esquinas. -->
+                                <Grid SizeChanged="TileClip_SizeChanged">
+                                    <Image Source="{Binding ImageData, Converter={StaticResource BytesToImageConverter}}"
+                                           Width="150" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                    <Border CornerRadius="6">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="BorderBrush" Value="Transparent" />
+                                                <Setter Property="BorderThickness" Value="3" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Selected}" Value="True">
+                                                        <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                    </Border>
+                                </Grid>
                                 <CheckBox IsChecked="{Binding Selected, Mode=OneWay}"
                                           IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Top"
                                           Margin="8" Foreground="White" />
